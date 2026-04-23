@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Экзамен 2026 - тренажер</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Подготовка по конспекту</p>
+        <h1>Тренажер к экзамену 2026</h1>
+        <p class="subtitle">Вопросы собраны из файла <code>Otvety_k_ekzamenu_2026.docx</code>.</p>
+      </div>
+      <div class="stat-row" id="datasetStats"></div>
+    </header>
+
+    <section class="controls">
+      <div class="control-group">
+        <span class="label">Режим</span>
+        <div class="segmented">
+          <button class="mode-button active" data-mode="multi">Тест</button>
+          <button class="mode-button" data-mode="written">Самопроверка</button>
+          <button class="mode-button" data-mode="flash">Карточки</button>
+        </div>
+      </div>
+
+      <label class="control-group">
+        <span class="label">Раздел</span>
+        <select id="sectionSelect"></select>
+      </label>
+
+      <label class="control-group">
+        <span class="label">Вопросов в сессии</span>
+        <select id="countSelect">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+          <option value="999">Все по фильтру</option>
+        </select>
+      </label>
+
+      <div class="control-group control-actions">
+        <button class="primary-button" id="restartButton">Собрать новую сессию</button>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="workspace">
+        <div class="panel question-panel">
+          <div class="panel-top">
+            <div>
+              <p class="panel-label">Текущий вопрос</p>
+              <h2 id="questionTitle">Загрузка...</h2>
+            </div>
+            <div class="question-meta">
+              <span class="chip" id="questionSection">-</span>
+              <span class="chip" id="questionProgress">0 / 0</span>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="question-body">
+            <p class="question-text" id="questionText"></p>
+          </div>
+
+          <div id="multiMode" class="mode-pane">
+            <div class="options" id="options"></div>
+          </div>
+
+          <div id="writtenMode" class="mode-pane hidden">
+            <label class="textarea-wrap">
+              <span class="label">Твой ответ</span>
+              <textarea id="writtenAnswer" rows="7" placeholder="Напиши ответ своими словами"></textarea>
+            </label>
+            <div class="inline-actions">
+              <button class="secondary-button" id="checkWrittenButton">Проверить по ключевым словам</button>
+              <button class="secondary-button" id="showWrittenAnswerButton">Показать эталон</button>
+            </div>
+          </div>
+
+          <div id="flashMode" class="mode-pane hidden">
+            <p class="flash-hint">Попробуй ответить вслух или мысленно, а затем открой правильный ответ.</p>
+            <div class="inline-actions">
+              <button class="secondary-button" id="showFlashAnswerButton">Показать ответ</button>
+            </div>
+          </div>
+
+          <div class="feedback hidden" id="feedback"></div>
+
+          <div class="question-actions">
+            <button class="secondary-button hidden" id="markKnownButton">Знаю</button>
+            <button class="secondary-button hidden" id="markReviewButton">Повторить</button>
+            <button class="primary-button hidden" id="nextButton">Следующий вопрос</button>
+          </div>
+        </div>
+
+        <div class="panel result-panel hidden" id="resultPanel">
+          <p class="panel-label">Итог сессии</p>
+          <h2 id="resultTitle"></h2>
+          <p id="resultText"></p>
+          <div class="stat-row" id="sessionStats"></div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <p class="panel-label">Твой прогресс</p>
+          <div class="stats-grid" id="userStats"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-top compact">
+            <div>
+              <p class="panel-label">Навигатор</p>
+              <h2>Вопросы в сессии</h2>
+            </div>
+          </div>
+          <div class="nav-list" id="sessionNav"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel library-panel">
+      <div class="panel-top compact">
+        <div>
+          <p class="panel-label">Банк вопросов</p>
+          <h2>Быстрый поиск по темам</h2>
+        </div>
+        <input class="search-input" id="searchInput" type="search" placeholder="Поиск по вопросу или ответу">
+      </div>
+      <div class="library-list" id="libraryList"></div>
+    </section>
+  </div>
+
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
